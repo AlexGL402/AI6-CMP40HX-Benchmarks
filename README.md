@@ -69,3 +69,13 @@ cmake --build build --config Release -j \$(nproc) --target llama-server
 * `scripts/test_parallel_tools.sh` — проверка параллельного вызова инструментов (Parallel Tool Calling).
 * `scripts/run_snake_agent.py` — автономный агентский цикл генерации и сохранения веб-приложения (`10.7 KB` HTML5 Canvas).
 * `scripts/test_long_context.py` — стресс-тест Needle-in-a-Haystack на **31 215 токенов** (95% от окна 32K).
+
+---
+
+## Автономный кодинг-тест: FastAPI + Pytest + Self-Healing (`scripts/test_fastapi_agent.py`)
+* **Время выполнения:** `240.3 сек` (11 шагов, без участия человека).
+* **Проверенные навыки агента:**
+  1. Параллельная генерация `main.py` (Pydantic + валидация дубликатов `409`) и `test_main.py` (5 тестов `TestClient`).
+  2. Автоматическая установка отсутствующих зависимостей с обходом PEP 668 (`--break-system-packages`).
+  3. Обнаружение конфликта занятого порта `8085`, самовосстановление после сбоя `pkill -f` и запуск `uvicorn` на свободном порту `8096`.
+  4. Валидация рабочих эндпоинтов `GET /health` и `POST /users` через `curl`.
