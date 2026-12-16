@@ -79,3 +79,14 @@ cmake --build build --config Release -j \$(nproc) --target llama-server
   2. Автоматическая установка отсутствующих зависимостей с обходом PEP 668 (`--break-system-packages`).
   3. Обнаружение конфликта занятого порта `8085`, самовосстановление после сбоя `pkill -f` и запуск `uvicorn` на свободном порту `8096`.
   4. Валидация рабочих эндпоинтов `GET /health` и `POST /users` через `curl`.
+
+---
+
+## Эталонный замер `llama-bench` (`build d521ac526 / 13156`)
+Оборудование: `2× NVIDIA CMP 40HX (Total VRAM: 15606 MiB, compute capability 7.5)` + `Xeon E5-2650 v2 (8 threads)`.
+
+| model | size | params | backend | ngl | fa | ot | test | t/s |
+| :--- | ---: | ---: | :--- | ---: | ---: | :--- | ---: | ---: |
+| qwen4exp 35B.A3B IQ4_XS - 4.25 bpw | 30.00 GiB | 56.38 B | CUDA | 99 | 1 | `.ffn_.*_exps.=CPU` | pp512 | **40.89 ± 1.07** |
+| qwen4exp 35B.A3B IQ4_XS - 4.25 bpw | 30.00 GiB | 56.38 B | CUDA | 99 | 1 | `.ffn_.*_exps.=CPU` | pp2048 | **43.23 ± 0.38** |
+| qwen4exp 35B.A3B IQ4_XS - 4.25 bpw | 30.00 GiB | 56.38 B | CUDA | 99 | 1 | `.ffn_.*_exps.=CPU` | tg128 | **25.29 ± 0.10** |
