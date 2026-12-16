@@ -61,3 +61,11 @@ cmake --build build --config Release -j \$(nproc) --target llama-server
   -ub 2048 \
   -t 8
 ```
+
+---
+
+## Набор тестовых скриптов (`scripts/`)
+* `scripts/test_speed_short.sh` — базовый замер скорости генерации и prefill на коротком запросе.
+* `scripts/test_parallel_tools.sh` — проверка параллельного вызова инструментов (Parallel Tool Calling).
+* `scripts/run_snake_agent.py` — автономный агентский цикл генерации и сохранения веб-приложения (`10.7 KB` HTML5 Canvas).
+* `scripts/test_long_context.py` — стресс-тест Needle-in-a-Haystack на **31 215 токенов** (95% от окна 32K).
